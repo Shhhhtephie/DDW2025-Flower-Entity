@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gesture WebSocket Debug</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #status { margin-bottom: 10px; font-weight: bold; }
+    #messages { list-style: none; padding: 0; }
+    #messages li { padding: 5px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Gesture WebSocket Debug</h1>
+  <div id="status">Connecting to WebSocket...</div>
+  <ul id="messages"></ul>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const messagesEl = document.getElementById('messages');
+    const ws = new WebSocket('ws://127.0.0.1:8765');
+
+    ws.onopen = () => {
+      statusEl.textContent = 'WebSocket connected - waiting for messages...';
+      console.log('WebSocket opened successfully');
+    };
+
+    ws.onmessage = (event) => {
+      console.log('Raw message received:', event.data);
+      try {
+        const data = JSON.parse(event.data);
+        console.log('Parsed data:', data);
+        const item = document.createElement('li');
+        item.textContent = `${new Date().toLocaleTimeString()}: ${JSON.stringify(data)}`;
+        messagesEl.appendChild(item);
+        // Scroll to latest
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      } catch (err) {
+        console.error('Error parsing message:', err);
+        // Still show unparseable messages
+        const item = document.createElement('li');
+        item.textContent = `${new Date().toLocaleTimeString()}: RAW - ${event.data}`;
+        item.style.color = 'red';
+        messagesEl.appendChild(item);
+      }
+    };
+
+    ws.onclose = () => {
+      statusEl.textContent = 'WebSocket closed';
+    };
+
+    ws.onerror = (err) => {
+      statusEl.textContent = 'WebSocket error';
+      console.error('WebSocket error:', err);
+    };
+  </script>
+</body>
+</html> 
