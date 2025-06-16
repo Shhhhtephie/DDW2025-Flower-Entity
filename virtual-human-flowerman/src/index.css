@@ -1,0 +1,7 @@
+/* Hide control panel */
+.controls-info, 
+h2, 
+ul, 
+li {
+  display: none !important;
+}
