@@ -20,11 +20,6 @@ A sophisticated Python-based gesture detection system using YOLO v8 and OpenCV f
   - 🔴 **Red**: Outside zone gestures (ignored)
 - **Real-time camera preview** with all visual enhancements
 
-### Performance Optimizations
-- **3x speed boost** through frame skipping (processes every 3rd frame)
-- **Timestamp-based debouncing** prevents rapid duplicate messages
-- **Optimized camera settings** for low latency
-- **Reduced logging frequency** for better performance
 
 ### Communication
 - **WebSocket server** at `ws://localhost:65434`
@@ -113,31 +108,7 @@ DETECTION_ZONE = {
     'x_end': 0.8,    # 80% from left edge (60% width)
     'y_end': 0.85    # 85% from top edge (70% height)
 }
-```
 
-### Performance Settings
-
-```python
-# Timing Configuration
-SEND_DEBOUNCE_MS = 200    # Minimum time between identical gesture messages
-IDLE_DEBOUNCE_MS = 1000   # Minimum time between idle messages
-
-# Detection Settings
-confidence_threshold = 0.45  # Minimum confidence for gesture acceptance
-frame_skip = 3              # Process every 3rd frame for speed
-```
-
-### Visual Customization
-
-```python
-# Overlay transparency (0.0 = transparent, 1.0 = opaque)
-alpha = 0.3  # 30% red overlay opacity
-
-# Colors (BGR format)
-green_zone_color = (0, 255, 0)      # Detection zone border
-red_overlay_color = (0, 0, 255)     # Outside zone overlay
-valid_detection_color = (0, 255, 0)  # Valid gesture boxes
-```
 
 ## 🎭 Supported Gestures
 
@@ -182,22 +153,6 @@ HandGestureDetection2/
 - **Connection refused**: Verify server is running and port 65434 is available
 - **Firewall blocking**: Allow Python through Windows Firewall
 
-### Performance Issues
-- **Slow detection**: 
-  - Ensure CUDA is available for GPU acceleration
-  - Increase frame skip value (process fewer frames)
-  - Reduce camera resolution in `get_builtin_webcam()`
-- **High CPU usage**: Reduce logging frequency or disable camera preview
-
-### Detection Issues
-- **False positives**: 
-  - Adjust confidence threshold (increase for stricter detection)
-  - Ensure proper lighting
-  - Keep background simple
-- **Missed gestures**: 
-  - Lower confidence threshold
-  - Ensure hand is fully within detection zone
-  - Check gesture is performed clearly
 
 ## 🔗 Integration with Virtual Human System
 
@@ -211,13 +166,6 @@ This backend integrates with the **virtual-human-flowerman** React frontend:
    - Confidence scores for gesture validation
    - Debounced messages to prevent spam
 
-## 📊 Performance Metrics
-
-- **Detection Speed**: ~30-60 FPS (depending on hardware)
-- **Latency**: <50ms from gesture to WebSocket message
-- **Accuracy**: >90% for clear gestures within detection zone
-- **False Positive Rate**: <5% with detection zone filtering
-
 ## 🔄 Recent Updates
 
 ### v2.1.0 - Detection Zone & Visual Enhancements
@@ -226,23 +174,6 @@ This backend integrates with the **virtual-human-flowerman** React frontend:
 - ✅ Enhanced visual feedback with color-coded boxes
 - ✅ Improved camera preview interface
 
-### v2.0.0 - Performance & Filtering
-- ✅ 3x performance improvement through frame skipping
-- ✅ Timestamp-based debouncing system
-- ✅ Heart gesture filtering for virtual human integration
-- ✅ Optimized camera settings for low latency
-
-## 📝 License
-
-This project is part of the Virtual Human Interactive System. See the main project repository for licensing information.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
 
 ---
 
