@@ -1,6 +1,6 @@
 # Virtual Human Interactive System - Gesture Detection Backend
 
-A sophisticated Python-based gesture detection system using YOLO v8 and OpenCV for real-time hand gesture recognition. Features an advanced detection zone with visual feedback and seamless WebSocket integration with the React frontend for creating immersive virtual human interactions.
+A Python-based gesture detection system using YOLO v8 and OpenCV for real-time hand gesture recognition. Features an advanced detection zone with visual feedback and seamless WebSocket integration with the React frontend for creating immersive virtual human interactions.
 
 ## 🎯 Key Features
 
