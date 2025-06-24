@@ -40,7 +40,13 @@ const VALID_GESTURES = [
   'Middle',
   'Peace',
   'Thumb-Up',
-  'Thumb-Down'
+  'Thumb-Down',
+  'thumbs_up',
+  'middle_finger',
+  'hello',
+  'peace',
+  'heart'
+
 ];
 
 // Helper function to get video source for a scene
