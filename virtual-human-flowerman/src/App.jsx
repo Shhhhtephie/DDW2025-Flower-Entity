@@ -103,16 +103,29 @@ const getRandomIdleIndexAvoidingCurrent = (currentIndex) => {
 };
 
 // Helper function to randomly select trigger scene, avoiding the last one
+const usedTriggers = new Set();
+// Helper function to randomly select trigger scene, avoiding the last one
 const getRandomTriggerScene = (lastTriggerType = null) => {
   let triggerScenes = [SCENES.TRIGGER1, SCENES.TRIGGER2, SCENES.TRIGGER3, SCENES.TRIGGER4];
-  
-  if (lastTriggerType && triggerScenes.length > 1) {
-    triggerScenes = triggerScenes.filter(scene => scene !== lastTriggerType);
-    console.log(`🎲 Available triggers (avoiding ${lastTriggerType}):`, triggerScenes);
+
+  // Remove already used triggers
+  let available = triggerScenes.filter(scene => !usedTriggers.has(scene));
+
+  // If all have been used, reset
+  if (available.length === 0) {
+    usedTriggers.clear();
+    available = [...triggerScenes];
   }
 
-  const selectedScene = triggerScenes[Math.floor(Math.random() * triggerScenes.length)];
-  console.log(`🎲 Trigger selected: ${selectedScene}`);
+  // Avoid repeating the immediate last one if possible
+  if (lastTriggerType && available.length > 1) {
+    available = available.filter(scene => scene !== lastTriggerType);
+  }
+
+  const selectedScene = available[Math.floor(Math.random() * available.length)];
+  usedTriggers.add(selectedScene);
+
+  console.log(`🎲 Trigger selected (avoiding repeats until reset): ${selectedScene}`);
   return selectedScene;
 };
 
